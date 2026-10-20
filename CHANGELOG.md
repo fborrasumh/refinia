@@ -1,5 +1,20 @@
 # Cambios
 
+## v3.0.0 — 2026-10-20
+
+Reconstrucción sobre la skill forja-app-builder.
+
+- Interfaz en español, inglés y portugués.
+- Proveedores OpenAI, Google Gemini y Anthropic Claude con la clave de cada persona y selector de modelos; sin IA local.
+- Aviso previo con muestra y enmascarado de correos, teléfonos y DNI antes de enviar texto al proveedor.
+- Comentarios calculados por código guardados como datos y redactados en el idioma activo.
+- Los fallos de consultas a la IA se muestran («revisión incompleta») y la revisión se detiene si fallan las primeras sin éxito.
+- Informes en Word (.docx) y CSV escritos en el navegador, sin red; carta de respuesta en Word.
+- Estimación de coste con precios escritos por la persona.
+- Portugués en la detección de encabezados, «Referências» y qui-quadrado.
+- Las revisiones guardadas con la 2.0 siguen abriéndose.
+- Probada con IA, OpenAlex y Crossref simulados (77 comprobaciones); no con claves reales.
+
 ## v1.0.0 — 2026-08-31
 
 Primera versión pública de RefinIA.
