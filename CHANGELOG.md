@@ -1,5 +1,18 @@
 # Cambios
 
+## v3.1.0 — 2026-12-11
+
+Comprobación de la cadena Doctoralia → NarrativIA → RefinIA.
+
+- Paso 1: tarjeta opcional «Viene de Doctoralia y NarrativIA» para subir la ejecución de Doctoralia (.json) y el JSON de NarrativIA (`narrativia.resultados/1`). Se guardan con la revisión.
+- Controles exactos, sin IA (funcionan en «Solo exactitud»):
+  - referencias del artículo que no están en el corpus de Doctoralia, y referencias de la revisión de Doctoralia que no llegan al artículo;
+  - hallazgos de NarrativIA cuyas cifras se conservan, en parte o no aparecen (aviso si falta uno principal);
+  - cifras rotuladas (AUC, OR, t, F…) distintas de las de NarrativIA, en todo el artículo;
+  - cifras de Resultados que NarrativIA no respalda.
+- Nueva sección «Cadena de la investigación» en el panel de exactitud; los avisos entran en los comentarios y en las exportaciones.
+- Probada con el ejemplo y JSON de prueba (sin clave y sin red).
+
 ## v3.0.0 — 2026-10-20
 
 Reconstrucción sobre la skill forja-app-builder.

@@ -25,6 +25,10 @@ Los controles con **IA** (con la clave del propio usuario):
 
 Si lo exacto y una lente señalan el mismo tramo, prevalece el cálculo. El modo «Solo exactitud» funciona sin clave.
 
+## Novedades de la versión 3.1
+
+- **Cadena Doctoralia → NarrativIA → RefinIA.** En el paso 1 se pueden subir, de forma opcional, la ejecución de Doctoralia (.json) y el JSON de NarrativIA. El código comprueba, sin IA, que las referencias del artículo salen del corpus de Doctoralia (y qué referencias de la revisión no llegan), que se conservan las cifras de cada hallazgo de NarrativIA, qué cifras rotuladas (AUC, OR, t, F…) son distintas de las suyas y qué cifras de Resultados no respalda.
+
 ## Novedades de la versión 3.0
 
 - Reconstruida sobre la skill **forja-app-builder**: tres idiomas, OpenAlex/Crossref y proveedores **OpenAI, Google Gemini y Anthropic Claude** con selector de modelos de la clave de cada persona (la 2.0 solo admitía OpenAI y un modelo fijo).

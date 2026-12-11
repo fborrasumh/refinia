@@ -648,6 +648,12 @@ body.ws .fa-foot{display:none}
     <div class="field"><label for="paste"><span data-i18n="Puedes pegarlo o corregir la extracción del PDF">Puedes pegarlo o corregir la extracción del PDF</span> <small id="docname"></small></label><textarea id="paste" style="min-height:220px;font-family:var(--serif);font-size:14.5px;line-height:1.6" placeholder="Pega aquí el texto del manuscrito, con sus referencias…" data-i18n-attr="placeholder:Pega aquí el texto del manuscrito, con sus referencias…"></textarea></div>
     <div class="field" style="margin-top:12px"><label for="ctx"><span data-i18n="Contexto del trabajo">Contexto del trabajo</span> <small><span data-i18n="(opcional)">(opcional)</span></small></label><input type="text" id="ctx" placeholder="Artículo original para una revista de nutrición, diseño transversal…" data-i18n-attr="placeholder:Artículo original para una revista de nutrición, diseño transversal…"><p class="help"><span data-i18n="Ayuda a las lentes a juzgar con el criterio adecuado. No lo pegues si contiene datos personales.">Ayuda a las lentes a juzgar con el criterio adecuado. No lo pegues si contiene datos personales.</span></p></div>
   </div>
+  <div class="card" id="cadCard">
+    <h3><span data-i18n="Viene de Doctoralia y NarrativIA">Viene de Doctoralia y NarrativIA</span> <small style="font-family:var(--sans);font-weight:400;font-size:13px;color:var(--gris)"><span data-i18n="(opcional)">(opcional)</span></small></h3>
+    <p class="help"><span data-i18n="Si el artículo sale de la cadena, sube sus JSON: el código comprobará que las referencias salen del corpus de Doctoralia y que el artículo conserva las cifras de NarrativIA. No usa la IA.">Si el artículo sale de la cadena, sube sus JSON: el código comprobará que las referencias salen del corpus de Doctoralia y que el artículo conserva las cifras de NarrativIA. No usa la IA.</span></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px"><label class="btn btn-ghost btn-sm" for="cadFile" style="cursor:pointer"><svg class="i"><use href="#i-upload"/></svg><span data-i18n="Añadir JSON">Añadir JSON</span></label><input type="file" id="cadFile" accept=".json,application/json" multiple class="fa-hid"><span id="cadList" style="display:flex;flex-wrap:wrap;gap:8px"></span></div>
+    <p class="help" style="margin-top:8px"><span data-i18n="Doctoralia: botón «Ejecución (.json)». NarrativIA: botón «JSON» del manuscrito.">Doctoralia: botón «Ejecución (.json)». NarrativIA: botón «JSON» del manuscrito.</span></p>
+  </div>
 </section>
 
 <!-- 2 · QUÉ REVISAR -->
@@ -1102,6 +1108,46 @@ const INSTR_IDIOMA = () => `Escribe todos los textos de tu respuesta (los valore
 
 const I18N_BASE = {
   en: {
+   "Viene de Doctoralia y NarrativIA": "From Doctoralia and NarrativIA",
+   "Si el artículo sale de la cadena, sube sus JSON: el código comprobará que las referencias salen del corpus de Doctoralia y que el artículo conserva las cifras de NarrativIA. No usa la IA.": "If the paper comes out of the chain, upload their JSON files: the code will check that the references come from the Doctoralia corpus and that the paper keeps the NarrativIA figures. No AI is used.",
+   "Añadir JSON": "Add JSON",
+   "Doctoralia: botón «Ejecución (.json)». NarrativIA: botón «JSON» del manuscrito.": "Doctoralia: «Run (.json)» button. NarrativIA: the manuscript's «JSON» button.",
+   "Doctoralia · {0} papers del corpus, {1} citados en la revisión": "Doctoralia · {0} corpus papers, {1} cited in the review",
+   "NarrativIA · {0} hallazgos de {1}": "NarrativIA · {0} findings from {1}",
+   "Quitar": "Remove",
+   "«{0}» no es un JSON válido": "«{0}» is not valid JSON",
+   "«{0}» no es una traza de Doctoralia ni un JSON de NarrativIA": "«{0}» is neither a Doctoralia run nor a NarrativIA JSON",
+   "Traza de Doctoralia cargada": "Doctoralia run loaded",
+   "JSON de NarrativIA cargado": "NarrativIA JSON loaded",
+   "Cadena de la investigación": "Research chain",
+   "Referencia que no viene del corpus de Doctoralia": "Reference not from the Doctoralia corpus",
+   "No está entre los trabajos que recuperó Doctoralia para el estado del arte.": "It is not among the works Doctoralia retrieved for the state of the art.",
+   "Si la añadiste a propósito, no hay problema; RefinIA la verifica igualmente en OpenAlex y Crossref. Si no, comprueba de dónde ha salido.": "If you added it on purpose, that's fine; RefinIA still checks it in OpenAlex and Crossref. If not, check where it came from.",
+   "Resultado principal de NarrativIA que no aparece": "Main NarrativIA finding missing",
+   "Ninguna cifra de {0} ({1}) aparece en el artículo.": "No figure from {0} ({1}) appears in the paper.",
+   "Recupera el resultado principal en Resultados, con sus cifras tal como salen del análisis.": "Restore the main finding in the Results, with its figures exactly as the analysis gives them.",
+   "Cifra distinta de la de NarrativIA": "Figure differs from NarrativIA",
+   "El texto da {0} = {1}; en NarrativIA, {0} = {2} ({3}).": "The text gives {0} = {1}; NarrativIA has {0} = {2} ({3}).",
+   "Corrige la cifra con la salida del análisis o justifica por qué cambia (otro modelo, otra muestra).": "Correct the figure from the analysis output or explain why it changes (another model, another sample).",
+   "Cifra de Resultados que NarrativIA no respalda": "Results figure not backed by NarrativIA",
+   "«{0}» no está entre los hallazgos, las frases verificadas ni las tablas del JSON de NarrativIA.": "«{0}» is not among the findings, verified sentences or tables in the NarrativIA JSON.",
+   "Comprueba de dónde sale. Si es un cálculo nuevo, añádelo al cuaderno y vuelve a pasar NarrativIA.": "Check where it comes from. If it is a new calculation, add it to the notebook and run NarrativIA again.",
+   "Corpus de Doctoralia": "Doctoralia corpus",
+   "{0} de {1} referencias": "{0} of {1} references",
+   "En el corpus": "In the corpus",
+   "Fuera del corpus": "Outside the corpus",
+   "Citadas en la revisión de Doctoralia que no llegan al artículo ({0}):": "Cited in the Doctoralia review but missing from the paper ({0}):",
+   "Conservado": "Kept",
+   "En parte": "Partly",
+   "No aparece": "Missing",
+   "Sin cifras": "No figures",
+   "Cifras de NarrativIA": "NarrativIA figures",
+   "{0} de {1} hallazgos conservados": "{0} of {1} findings kept",
+   "principal": "main",
+   "{0} de {1} cifras en el texto": "{0} of {1} figures in the text",
+   "NarrativIA: {0} = {1} ({2})": "NarrativIA: {0} = {1} ({2})",
+   "Cifras de Resultados que NarrativIA no respalda ({0}):": "Results figures not backed by NarrativIA ({0}):",
+   "No se pudo completar la comprobación con Doctoralia y NarrativIA: {0}": "The check against Doctoralia and NarrativIA could not be completed: {0}",
     'Inicio': 'Home', 'Ayuda': 'Help', 'IA': 'AI', 'Pasos': 'Steps', 'Atrás': 'Back', 'Siguiente': 'Next', 'Cerrar': 'Close', 'Cancelar': 'Cancel', 'Idioma': 'Language',
     'Volver al inicio': 'Back to the start', 'Inteligencia artificial': 'Artificial intelligence', 'Proveedor': 'Provider', 'Tu clave de API': 'Your API key', 'Ver': 'Show', 'Modelo': 'Model',
     'Ver los modelos de mi clave': 'Show the models available for my key',
@@ -1137,6 +1183,46 @@ const I18N_BASE = {
     'Tu clave no devolvió ningún modelo de texto. Escribe el nombre con «Otro modelo».': "Your key returned no text models. Type the name with “Another model”."
   },
   pt: {
+   "Viene de Doctoralia y NarrativIA": "Vem do Doctoralia e do NarrativIA",
+   "Si el artículo sale de la cadena, sube sus JSON: el código comprobará que las referencias salen del corpus de Doctoralia y que el artículo conserva las cifras de NarrativIA. No usa la IA.": "Se o artigo sai da cadeia, carrega os seus JSON: o código verifica que as referências saem do corpus do Doctoralia e que o artigo conserva os números do NarrativIA. Não usa a IA.",
+   "Añadir JSON": "Adicionar JSON",
+   "Doctoralia: botón «Ejecución (.json)». NarrativIA: botón «JSON» del manuscrito.": "Doctoralia: botão «Execução (.json)». NarrativIA: botão «JSON» do manuscrito.",
+   "Doctoralia · {0} papers del corpus, {1} citados en la revisión": "Doctoralia · {0} artigos do corpus, {1} citados na revisão",
+   "NarrativIA · {0} hallazgos de {1}": "NarrativIA · {0} resultados de {1}",
+   "Quitar": "Remover",
+   "«{0}» no es un JSON válido": "«{0}» não é um JSON válido",
+   "«{0}» no es una traza de Doctoralia ni un JSON de NarrativIA": "«{0}» não é uma execução do Doctoralia nem um JSON do NarrativIA",
+   "Traza de Doctoralia cargada": "Execução do Doctoralia carregada",
+   "JSON de NarrativIA cargado": "JSON do NarrativIA carregado",
+   "Cadena de la investigación": "Cadeia da investigação",
+   "Referencia que no viene del corpus de Doctoralia": "Referência que não vem do corpus do Doctoralia",
+   "No está entre los trabajos que recuperó Doctoralia para el estado del arte.": "Não está entre os trabalhos que o Doctoralia recuperou para o estado da arte.",
+   "Si la añadiste a propósito, no hay problema; RefinIA la verifica igualmente en OpenAlex y Crossref. Si no, comprueba de dónde ha salido.": "Se a acrescentaste de propósito, não há problema; o RefinIA verifica-a igualmente no OpenAlex e no Crossref. Se não, verifica de onde veio.",
+   "Resultado principal de NarrativIA que no aparece": "Resultado principal do NarrativIA que não aparece",
+   "Ninguna cifra de {0} ({1}) aparece en el artículo.": "Nenhum número de {0} ({1}) aparece no artigo.",
+   "Recupera el resultado principal en Resultados, con sus cifras tal como salen del análisis.": "Recupera o resultado principal nos Resultados, com os números tal como saem da análise.",
+   "Cifra distinta de la de NarrativIA": "Número diferente do do NarrativIA",
+   "El texto da {0} = {1}; en NarrativIA, {0} = {2} ({3}).": "O texto dá {0} = {1}; no NarrativIA, {0} = {2} ({3}).",
+   "Corrige la cifra con la salida del análisis o justifica por qué cambia (otro modelo, otra muestra).": "Corrige o número com a saída da análise ou justifica porque muda (outro modelo, outra amostra).",
+   "Cifra de Resultados que NarrativIA no respalda": "Número dos Resultados que o NarrativIA não suporta",
+   "«{0}» no está entre los hallazgos, las frases verificadas ni las tablas del JSON de NarrativIA.": "«{0}» não está entre os resultados, as frases verificadas nem as tabelas do JSON do NarrativIA.",
+   "Comprueba de dónde sale. Si es un cálculo nuevo, añádelo al cuaderno y vuelve a pasar NarrativIA.": "Verifica de onde vem. Se for um cálculo novo, acrescenta-o ao caderno e volta a passar o NarrativIA.",
+   "Corpus de Doctoralia": "Corpus do Doctoralia",
+   "{0} de {1} referencias": "{0} de {1} referências",
+   "En el corpus": "No corpus",
+   "Fuera del corpus": "Fora do corpus",
+   "Citadas en la revisión de Doctoralia que no llegan al artículo ({0}):": "Citadas na revisão do Doctoralia que não chegam ao artigo ({0}):",
+   "Conservado": "Conservado",
+   "En parte": "Em parte",
+   "No aparece": "Não aparece",
+   "Sin cifras": "Sem números",
+   "Cifras de NarrativIA": "Números do NarrativIA",
+   "{0} de {1} hallazgos conservados": "{0} de {1} resultados conservados",
+   "principal": "principal",
+   "{0} de {1} cifras en el texto": "{0} de {1} números no texto",
+   "NarrativIA: {0} = {1} ({2})": "NarrativIA: {0} = {1} ({2})",
+   "Cifras de Resultados que NarrativIA no respalda ({0}):": "Números dos Resultados que o NarrativIA não suporta ({0}):",
+   "No se pudo completar la comprobación con Doctoralia y NarrativIA: {0}": "Não foi possível concluir a verificação com o Doctoralia e o NarrativIA: {0}",
     'Inicio': 'Início', 'Ayuda': 'Ajuda', 'IA': 'IA', 'Pasos': 'Passos', 'Atrás': 'Voltar', 'Siguiente': 'Seguinte', 'Cerrar': 'Fechar', 'Cancelar': 'Cancelar', 'Idioma': 'Idioma',
     'Volver al inicio': 'Voltar ao início', 'Inteligencia artificial': 'Inteligência artificial', 'Proveedor': 'Fornecedor', 'Tu clave de API': 'A sua chave de API', 'Ver': 'Mostrar', 'Modelo': 'Modelo',
     'Ver los modelos de mi clave': 'Ver os modelos disponíveis na minha chave',
@@ -3099,6 +3185,10 @@ function textoHallazgo(h) {
     case 'ref_no_localizada': return {titulo: t('Referencia no localizada'), comentario: t('No aparece en OpenAlex ni en Crossref. Puede estar mal escrita, ser literatura gris o no existir (algo frecuente cuando la bibliografía la ha generado una IA).'), sugerencia: t('Comprueba la referencia en la fuente original y añade su DOI si lo tiene.')};
     case 'ref_discrepancia': return {titulo: t('Datos de la referencia que no coinciden'), comentario: textoVer({estado: 'discrepancia', probs: p.probs}) + ' ' + t('Registro encontrado: {0}.', p.titulo + (p.revista ? ', ' + p.revista : '')), sugerencia: t('Corrige la referencia con los datos del registro (o comprueba que se trata de otra obra).')};
     case 'ref_no_citada': return {titulo: t('Referencia que no se cita en el texto'), comentario: t('Aparece en la bibliografía, pero no hay ninguna cita que remita a ella.'), sugerencia: t('Cítala donde corresponda o elimínala de la lista.')};
+    case 'fuera_corpus': return {titulo: t('Referencia que no viene del corpus de Doctoralia'), comentario: t('No está entre los trabajos que recuperó Doctoralia para el estado del arte.'), sugerencia: t('Si la añadiste a propósito, no hay problema; RefinIA la verifica igualmente en OpenAlex y Crossref. Si no, comprueba de dónde ha salido.')};
+    case 'narr_omitido': return {titulo: t('Resultado principal de NarrativIA que no aparece'), comentario: t('Ninguna cifra de {0} ({1}) aparece en el artículo.', p.id, p.desc), sugerencia: t('Recupera el resultado principal en Resultados, con sus cifras tal como salen del análisis.')};
+    case 'narr_distinta': return {titulo: t('Cifra distinta de la de NarrativIA'), comentario: t('El texto da {0} = {1}; en NarrativIA, {0} = {2} ({3}).', p.lab, dc(p.raw), dc(p.valor), p.id), sugerencia: t('Corrige la cifra con la salida del análisis o justifica por qué cambia (otro modelo, otra muestra).')};
+    case 'narr_sin_respaldo': return {titulo: t('Cifra de Resultados que NarrativIA no respalda'), comentario: t('«{0}» no está entre los hallazgos, las frases verificadas ni las tablas del JSON de NarrativIA.', dc(p.raw)), sugerencia: t('Comprueba de dónde sale. Si es un cálculo nuevo, añádelo al cuaderno y vuelve a pasar NarrativIA.')};
     case 'claim': return {titulo: p.v === 'contradice' ? t('La fuente citada dice lo contrario') : p.v === 'no_apoya' ? t('La fuente citada no respalda esta afirmación') : t('La fuente citada solo la respalda en parte'),
       comentario: p.expl + ' ' + t('(Juicio basado en el título y el resumen de {0} en OpenAlex.)', p.refs), sugerencia: t('Matiza la afirmación para que diga lo mismo que la fuente, o cita un trabajo que sí la respalde.')};
   }
@@ -3137,7 +3227,7 @@ const DB = (() => {
 })();
 async function persist() {
   if (!state.doc) return;
-  const rec = {id: state.doc.id, name: state.doc.name, createdAt: state.doc.createdAt, updatedAt: Date.now(), text: state.doc.text, blocks: state.doc.blocks, chunks: state.doc.chunks, context: state.doc.context || '',
+  const rec = {id: state.doc.id, name: state.doc.name, createdAt: state.doc.createdAt, updatedAt: Date.now(), text: state.doc.text, blocks: state.doc.blocks, chunks: state.doc.chunks, context: state.doc.context || '', cadena: state.doc.cadena || null,
     findings: state.findings, edits: state.edits.map(e => ({resumen: e.resumen, ts: e.ts, findingId: e.findingId})), usage: state.usage, exact: state.exact || null, incompleta: state.incompleta || 0};
   try { await DB.put(rec); } catch (e) { toast(t('No se pudo guardar en el navegador (¿demasiado material?)')); }
 }
@@ -3226,6 +3316,27 @@ function cargaEjemplo() {
 /* si el ejemplo está cargado sin tocar y cambia el idioma, se recarga en el nuevo (el trabajo propio no se toca) */
 window.addEventListener('langchange', () => { if (pending && pending.ejemplo) { const e = ejemplo(); pending = {name: e.nombre, text: e.texto, ejemplo: true}; $('paste').value = e.texto; $('ctx').value = e.ctx; } pintaDrop(); });
 
+/* ── JSON de la cadena (Doctoralia, NarrativIA): se guardan con la revisión ── */
+let cadena = {doct: null, narr: null, nombres: {}};
+function pintaCadena() {
+  const it = [];
+  if (cadena.doct) it.push(['doct', t('Doctoralia · {0} papers del corpus, {1} citados en la revisión', cadena.doct.corpus.length, cadena.doct.references.length)]);
+  if (cadena.narr) it.push(['narr', t('NarrativIA · {0} hallazgos de {1}', cadena.narr.hallazgos.length, cadena.narr.cuaderno || '—')]);
+  $('cadList').innerHTML = it.map(([k, tx]) => `<span class="chip" style="cursor:default">${ico('check')}${esc(tx)}<button type="button" data-cad="${k}" title="${esc(t('Quitar'))}" style="border:0;background:none;cursor:pointer;color:var(--gris);font-size:15px;line-height:1">×</button></span>`).join('');
+}
+$('cadFile').addEventListener('change', async e => {
+  for (const f of [...e.target.files]) {
+    let j; try { j = JSON.parse(await f.text()); } catch { toast(t('«{0}» no es un JSON válido', f.name), 6000); continue; }
+    const r = leeCadenaJSON(j);
+    if (!r) { toast(t('«{0}» no es una traza de Doctoralia ni un JSON de NarrativIA', f.name), 7000); continue; }
+    cadena[r.tipo] = r.d; cadena.nombres[r.tipo] = f.name;
+    toast(r.tipo === 'doct' ? t('Traza de Doctoralia cargada') : t('JSON de NarrativIA cargado'));
+  }
+  e.target.value = ''; pintaCadena();
+});
+$('cadList').addEventListener('click', e => { const b = e.target.closest('[data-cad]'); if (!b) return; cadena[b.dataset.cad] = null; pintaCadena(); });
+window.addEventListener('langchange', pintaCadena);
+
 /* ══ Pantalla 2 · Qué revisar ══ */
 function buildChecks() {
   const o = exOpts();
@@ -3278,7 +3389,7 @@ async function startReview() {
   const depth = $('depth').value, usaIA = depth !== 'exactitud' || (exOpts().claims && getKey());
   if (depth !== 'exactitud' && !LENSES.some(l => l.on)) return toast(t('Selecciona al menos una lente'));
   if (depth !== 'exactitud' && !pideClave()) return;
-  const seg = segment(text), doc = {id: uid(), name: curName(), createdAt: Date.now(), text: seg.text, blocks: seg.blocks, chunks: chunkify(seg.blocks, cfg.chunkWords), context: $('ctx').value.trim()};
+  const seg = segment(text), doc = {id: uid(), name: curName(), createdAt: Date.now(), text: seg.text, blocks: seg.blocks, chunks: chunkify(seg.blocks, cfg.chunkWords), context: $('ctx').value.trim(), cadena: (cadena.doct || cadena.narr) ? {doct: cadena.doct, narr: cadena.narr} : null};
   if (usaIA && !ENVIO_OK) {
     const n = doc.chunks.length * (depth === 'exactitud' ? 1 : 1 + LENSES.filter(l => l.on).length * (depth === 'profunda' ? 2 : 1));
     const ok = await pideEnvio(doc.text.slice(0, 6000), 0, depth === 'exactitud' ? '' : t('Se harán unas {0} consultas, cada una con un pasaje del manuscrito.', n));
@@ -3387,6 +3498,75 @@ async function contrastaAfirmaciones(EX, text) {
   }, Math.min(cfg.conc, 3), (d, n) => setProgress(d, n, 'Contrastando afirmaciones con sus fuentes'));
   EX.claims = items.map(x => ({start: x.start, end: x.end, txt: x.txt, refs: x.refs.map(r => r.i), veredicto: x.veredicto || 'no_comprobable', explicacion: x.explicacion || ''}));
 }
+/* ══ Cadena de la investigación: comprobaciones exactas con los JSON de Doctoralia y NarrativIA (sin IA) ══
+   Doctoralia (traza .json): ¿las referencias del artículo salen de su corpus? ¿llegan las que citaba la revisión?
+   NarrativIA (narrativia.resultados/1): ¿se conservan las cifras de cada hallazgo? ¿hay cifras en Resultados que
+   NarrativIA no respalda? ¿alguna cifra rotulada (AUC, OR, t…) es distinta de la de NarrativIA? */
+const normDoi = d => String(d || '').toLowerCase().trim().replace(/^https?:\/\/(dx\.)?doi\.org\//, '').replace(/^doi:\s*/, '').replace(/[.,;)\]]+$/, '');
+const CAD_NUM = /(?<![\p{L}\d.,])[-−]?(?:\d+(?:[.,]\d+)?|[.,]\d+)(?![\p{L}\d])/gu;
+/* la cifra del texto (m, con sus decimales) es la del registro (v) redondeada */
+function cifraCoincide(m, v) { const a = numES(m); if (!isFinite(a) || !isFinite(v)) return false; return Math.abs(a - v) <= 0.5 * Math.pow(10, -decs(m)) + 1e-9; }
+const conFrase = (f, text, pos) => { const [a, b] = frase(text, pos); f.cita = text.slice(a, b).replace(/\s+/g, ' ').trim().slice(0, 400); return f; };
+const cifrasNum = arr => arr.map(x => numES(x)).filter(isFinite);
+function cifraIgnorableCad(texto, idx, raw) {
+  const antes = texto.slice(Math.max(0, idx - 24), idx), despues = texto.slice(idx + raw.length, idx + raw.length + 3), v = numES(raw);
+  if (/(tabla|table|tabela|taula|figura|figure|fig\.|anexo|ap[eé]ndice|appendix|secci[oó]n|section|paso|step)\s*$/i.test(antes)) return true;
+  if (v === 95 && /(ic|ci|intervalo de confianza|confidence interval|intervalo de confiança)\s*(del?\s*)?$/i.test(antes)) return true;
+  if (/^\d{4}$/.test(raw) && v >= 1900 && v <= 2100) return true;
+  if (/(?:\b[tFrz]|χ2|χ²|chi2)\s*\([\d\s,.;]*$/i.test(antes)) return true;   // grados de libertad: t(58), F(2, 87), r(98)
+  if (/^\d+$/.test(raw) && v <= 10 && !/^\s*%/.test(despues)) return true;
+  if (/\[[\d\s,–-]*$/.test(antes) && /^[\d\s,–-]*\]/.test(texto.slice(idx))) return true;
+  return false;
+}
+function leeCadenaJSON(j) {
+  if (j && j.app === 'Doctoralia' && Array.isArray(j.corpus)) return {tipo: 'doct', d: {topic: j.topic || '', version: j.version || '', corpus: j.corpus.map(p => ({n: p.n, title: p.title || '', doi: normDoi(p.doi), year: p.year || '', authors: p.authors || ''})), references: (j.references || []).map(r => ({n: r.n, title: r.title || '', doi: normDoi(r.doi), formatted: r.formatted || ''}))}};
+  if (j && /^narrativia\.resultados\/\d/.test(j.formato || '') && Array.isArray(j.hallazgos)) return {tipo: 'narr', d: {cuaderno: j.cuaderno || '', version: j.version || '', alfa: (j.configuracion || {}).alfa || '',
+    hallazgos: j.hallazgos.filter(h => h.soporte !== 'no').map(h => ({id: h.id, principal: !!h.principal, descripcion: h.descripcion || '', estadistico: h.estadistico || '', valor: h.valor || '', valores: (h.valores || []).map(String)})),
+    cifras: [...(j.frases || []).flatMap(f => (f.cifras || []).filter(c => c.estado !== 'sin_respaldo').map(c => c.valor)), ...(j.tablas || []).flatMap(y => (y.filas || []).flat().flatMap(c => String(c).match(CAD_NUM) || []))]}};
+  return null;
+}
+function faseCadena(doc, EX, out) {
+  const C = doc.cadena || {}; if (!C.doct && !C.narr) return;
+  const text = doc.text, R = EX.cadena = {};
+  const cabRes = doc.blocks.find(b => b.kind === 'head' && /result/i.test(b.section)), ancla = cabRes || doc.blocks.find(b => b.kind === 'head') || doc.blocks[0];
+  if (C.doct) {
+    const entradas = EX.entradas.length ? EX.entradas : extraerReferencias(text).entradas, D = C.doct;
+    const busca = e => { const dois = [normDoi(e.doi), normDoi(e.ver && e.ver.doi)].filter(Boolean);
+      return D.corpus.find(p => p.doi && dois.includes(p.doi)) || D.corpus.find(p => p.title && (Math.max(semejantes(p.title, e.titulo), semejantes(e.titulo, p.title)) >= 0.7 || (e.ver && e.ver.titulo && semejantes(p.title, e.ver.titulo) >= 0.8))) || null; };
+    R.doct = {corpus: D.corpus.length, revision: D.references.length, entradas: entradas.map(e => { const p = busca(e); return {i: e.i, texto: e.texto, n: p ? p.n : null, doi: p ? p.doi : '', title: p ? p.title : '', start: e.start, end: e.end}; })};
+    const enArticulo = R.doct.entradas.filter(x => x.n != null);
+    R.doct.faltan = D.references.filter(r => !enArticulo.some(x => (r.doi && x.doi === r.doi) || semejantes(r.title, x.title) >= 0.8));
+    R.doct.entradas.forEach(x => { if (x.n != null) return; const f = mkF(doc, {code: 'fuera_corpus', p: {}, sev: 'baja', cat: 'Cadena de la investigación', start: x.start, end: x.end}); x.fid = f.id; out.push(f); });
+  }
+  if (C.narr) {
+    const N = C.narr, nums = [];
+    for (const m of text.matchAll(CAD_NUM)) if (!cifraIgnorableCad(text, m.index, m[0])) nums.push({raw: m[0], idx: m.index, sec: secAt(doc, m.index)});
+    const registro = cifrasNum([...N.hallazgos.flatMap(h => h.valores), ...N.cifras, N.alfa, '0.05', '0.01', '0.001']);
+    const enRegistro = raw => registro.some(v => cifraCoincide(raw, v));
+    /* 1 · cada hallazgo: ¿aparecen sus cifras en el artículo? */
+    R.narr = {cuaderno: N.cuaderno, hallazgos: N.hallazgos.map(h => { const vs = cifrasNum(h.valores), hay = vs.filter(v => nums.some(n => cifraCoincide(n.raw, v)));
+      return {id: h.id, principal: h.principal, descripcion: h.descripcion, total: vs.length, presentes: hay.length, estado: !vs.length ? 'sin_cifras' : hay.length === vs.length ? 'ok' : hay.length ? 'parcial' : 'falta'}; }), distintas: [], sinRespaldo: []};
+    R.narr.hallazgos.forEach(h => { if (!h.principal || h.estado !== 'falta' || !ancla) return; const f = mkF(doc, {code: 'narr_omitido', p: {id: h.id, desc: h.descripcion}, sev: 'media', cat: 'Cadena de la investigación', start: ancla.start, end: ancla.end}); h.fid = f.id; out.push(f); });
+    /* 2 · cifras rotuladas distintas de las de NarrativIA, en todo el artículo (resumen incluido) */
+    const marcadas = new Set();
+    N.hallazgos.forEach(h => {
+      const lab = String(h.estadistico || '').trim(), v = numES(h.valor); if (!lab || !isFinite(v) || (lab.length < 2 && !/^[tFrzχ]$/.test(lab))) return;
+      const rx = new RegExp(`(?<![\\p{L}])${lab.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])(?:\\s*\\([^)\\n]{0,20}\\))?[^\\d\\n−-]{0,14}`, 'gu');
+      for (const m of text.matchAll(rx)) {
+        const pos = m.index + m[0].length, n = nums.find(x => x.idx === pos || x.idx === pos - 1); if (!n || marcadas.has(n.idx)) continue;
+        if (cifraCoincide(n.raw, v) || enRegistro(n.raw)) continue;
+        marcadas.add(n.idx);
+        const f = conFrase(mkF(doc, {code: 'narr_distinta', p: {raw: n.raw, lab, valor: h.valor, id: h.id}, sev: 'alta', cat: 'Cadena de la investigación', start: m.index, end: n.idx + n.raw.length}), text, m.index);
+        R.narr.distintas.push({raw: n.raw, lab, valor: h.valor, id: h.id, sec: n.sec, fid: f.id}); out.push(f);
+      }
+    });
+    /* 3 · cifras de Resultados que NarrativIA no respalda */
+    if (cabRes) nums.filter(n => /result/i.test(n.sec) && !marcadas.has(n.idx) && !enRegistro(n.raw)).forEach(n => {
+      const f = conFrase(mkF(doc, {code: 'narr_sin_respaldo', p: {raw: n.raw}, sev: 'media', cat: 'Cadena de la investigación', start: n.idx, end: n.idx + n.raw.length}), text, n.idx);
+      R.narr.sinRespaldo.push({raw: n.raw, fid: f.id}); out.push(f);
+    });
+  }
+}
 async function faseExactitud(doc) {
   const o = exOpts(), text = doc.text, out = [];
   const EX = state.exact = {stats: [], pct: [], ic: [], entradas: [], citas: [], huerfanas: [], noCitadas: [], claims: [], opts: o, fecha: Date.now()};
@@ -3426,6 +3606,7 @@ async function faseExactitud(doc) {
     const f = mkF(doc, {code: 'claim', p: {v: x.veredicto, expl: x.explicacion, refs}, sev: x.veredicto === 'parcial' ? 'baja' : x.veredicto === 'contradice' ? 'alta' : 'media', cat: 'Afirmación y fuente', start: x.start, end: x.end});
     f.exacto = false; f.confianza = 0.8; x.fid = f.id; out.push(f);
   });
+  try { faseCadena(doc, EX, out); } catch (e) { console.warn('cadena', e); EX.cadenaError = e.message; }
   return out;
 }
 
@@ -3437,6 +3618,7 @@ function renderExact() {
   EX.stats.forEach(r => cuenta(r.estado === 'ok')); EX.pct.forEach(r => cuenta(r.ok)); EX.ic.forEach(r => cuenta(!r.problemas.length));
   EX.entradas.forEach(e => { if (e.ver && e.ver.estado !== 'error') cuenta(e.ver.estado === 'ok'); });
   EX.claims.forEach(x => { if (x.veredicto !== 'no_comprobable') cuenta(x.veredicto === 'apoya'); });
+  if (EX.cadena && EX.cadena.narr) { EX.cadena.narr.hallazgos.forEach(x => { if (x.estado !== 'sin_cifras') cuenta(x.estado === 'ok'); }); EX.cadena.narr.distintas.forEach(() => cuenta(false)); EX.cadena.narr.sinRespaldo.forEach(() => cuenta(false)); }
   const tot = est.ok + est.mal, idx = tot ? Math.round(est.ok / tot * 100) : 100, col = idx >= 85 ? 'var(--forjado)' : idx >= 65 ? '#F59E0B' : 'var(--brasa)';
   const row = (d, tx, sub, fid, extra = '') => `<div class="ex-row" ${fid ? `data-f="${fid}"` : ''}><span class="d ${d}"></span><span style="flex:1">${tx}${sub ? `<small>${sub}</small>` : ''}${extra}</span></div>`;
   const SEV = {decision: 'alta', inconsistente: 'media', unilateral: 'baja', error: 'alta', ok: ''};
@@ -3462,6 +3644,20 @@ function renderExact() {
     else if (EX.opts.claims && !EX.claimsError && !getKey()) h += `<p class="help">${esc(t('El contraste de afirmaciones con su fuente necesita la clave de IA: no se ha hecho.'))}</p>`;
     if (EX.claimsError) h += `<div class="aviso">${esc(t('No se pudo contrastar las afirmaciones con sus fuentes: {0}', EX.claimsError))}</div>`;
   }
+  if (EX.cadena) {
+    const C = EX.cadena;
+    if (C.doct) { const en = C.doct.entradas.filter(x => x.n != null).length;
+      h += `<div class="ex-sec">${ico('book')}${esc(t('Corpus de Doctoralia'))} · ${esc(t('{0} de {1} referencias', en, C.doct.entradas.length))}</div>`;
+      h += C.doct.entradas.map(x => row(x.n != null ? '' : 'baja', `<b>${esc(x.n != null ? t('En el corpus') + ' [' + x.n + ']' : t('Fuera del corpus'))}</b> · ${esc(x.texto.slice(0, 110))}${x.texto.length > 110 ? '…' : ''}`, '', x.fid)).join('') || `<p class="help">${esc(t('No se ha encontrado una sección de referencias (Referencias, References, Bibliografía).'))}</p>`;
+      if (C.doct.faltan.length) h += `<p class="help" style="margin:10px 0 4px">${esc(t('Citadas en la revisión de Doctoralia que no llegan al artículo ({0}):', C.doct.faltan.length))}</p>` + C.doct.faltan.map(r => row('gris', esc((r.formatted || r.title).slice(0, 140)), '')).join(''); }
+    if (C.narr) { const ok = C.narr.hallazgos.filter(x => x.estado === 'ok').length, conCif = C.narr.hallazgos.filter(x => x.estado !== 'sin_cifras').length;
+      const E = {ok: ['', t('Conservado')], parcial: ['media', t('En parte')], falta: ['alta', t('No aparece')], sin_cifras: ['gris', t('Sin cifras')]};
+      h += `<div class="ex-sec">${ico('scale')}${esc(t('Cifras de NarrativIA'))} · ${esc(t('{0} de {1} hallazgos conservados', ok, conCif))}</div>`;
+      h += C.narr.hallazgos.map(x => { const [d, l] = E[x.estado]; return row(x.estado === 'falta' && !x.principal ? 'media' : d, `<b>${esc(l)}</b> · ${esc(x.id)}${x.principal ? ' · ' + esc(t('principal')) : ''} · ${esc(x.descripcion.slice(0, 110))}`, x.total ? esc(t('{0} de {1} cifras en el texto', x.presentes, x.total)) : '', x.fid); }).join('');
+      if (C.narr.distintas.length) h += C.narr.distintas.map(x => row('alta', `<code>${esc(x.lab)} = ${esc(x.raw)}</code>`, esc(t('NarrativIA: {0} = {1} ({2})', x.lab, dc(x.valor), x.id)), x.fid)).join('');
+      if (C.narr.sinRespaldo.length) h += `<p class="help" style="margin:10px 0 4px">${esc(t('Cifras de Resultados que NarrativIA no respalda ({0}):', C.narr.sinRespaldo.length))}</p>` + C.narr.sinRespaldo.map(x => row('media', `<code>${esc(x.raw)}</code>`, '', x.fid)).join(''); }
+  }
+  if (EX.cadenaError) h += `<div class="aviso">${esc(t('No se pudo completar la comprobación con Doctoralia y NarrativIA: {0}', EX.cadenaError))}</div>`;
   h += `<p class="help" style="margin-top:14px">${esc(t('Las comprobaciones de estadística, números y referencias son exactas. El contraste con la fuente se basa solo en el resumen: si el resumen no basta, se marca como no comprobable.'))}</p>`;
   box.innerHTML = h;
 }
@@ -3808,7 +4004,7 @@ $('recent').addEventListener('click', async e => {
   if (del) { if (confirm(t('¿Borrar esta revisión de este navegador?'))) { await DB.del(del.dataset.del); renderRecent(); } return; }
   const b = e.target.closest('[data-rid]'); if (!b) return;
   const rec = await DB.get(b.dataset.rid); if (!rec) return;
-  state.doc = {id: rec.id, name: rec.name, createdAt: rec.createdAt, text: rec.text, blocks: rec.blocks, chunks: rec.chunks, context: rec.context};
+  state.doc = {id: rec.id, name: rec.name, createdAt: rec.createdAt, text: rec.text, blocks: rec.blocks, chunks: rec.chunks, context: rec.context, cadena: rec.cadena || null};
   state.findings = rec.findings || []; state.usage = rec.usage || {calls: 0, inC: 0, outC: 0}; state.edits = []; state.exact = rec.exact || null; state.incompleta = rec.incompleta || 0; state.filters.estado = 'abiertos';
   dlg('mRecent', false); go(3);
 });
@@ -3836,7 +4032,7 @@ $('paste').addEventListener('input', () => { pending = null; pintaDrop(); });
 $('lnkEj').onclick = e => { e.preventDefault(); cargaEjemplo(); };
 $('btnRun').onclick = startReview;
 $('btnCancel').onclick = () => { state.abort = true; toast(t('Deteniendo la revisión…')); };
-$('btnReRun').onclick = () => { if (state.running) return; if (state.doc) { pending = {name: state.doc.name, text: state.doc.text}; $('paste').value = state.doc.text; $('ctx').value = state.doc.context || ''; } go(2); };
+$('btnReRun').onclick = () => { if (state.running) return; if (state.doc) { pending = {name: state.doc.name, text: state.doc.text}; $('paste').value = state.doc.text; $('ctx').value = state.doc.context || ''; if (state.doc.cadena) { cadena = {...state.doc.cadena, nombres: {}}; pintaCadena(); } } go(2); };
 $('btnNew').onclick = () => {
   if (state.running) return toast(t('Espera a que termine la revisión en curso, o detenla.'));
   state.doc = null; state.findings = []; state.edits = []; state.exact = null; pending = null; $('paste').value = ''; $('ctx').value = '';
